@@ -1,6 +1,6 @@
 # Attestation Library
 
-The `contracts/attestation/TrufAttestation.sol` library lets Solidity contracts verify TrufNetwork attestations on-chain. Install it with `pnpm add @trufnetwork/evm-contracts`. The implementation focuses on single secp256k1 signatures, canonical payload parsing, and caller-managed safeguards.
+The `contracts/attestation/TrufAttestation.sol` library lets Solidity contracts verify TrufNetwork attestations on-chain. Install it with `npm install @trufnetwork/evm-contracts`. npm also installs the peer dependency `@openzeppelin/contracts` (v5), which the library imports for `ECDSA`. With pnpm or Yarn, add it explicitly: `pnpm add @trufnetwork/evm-contracts @openzeppelin/contracts@^5` (or the same with `yarn add`). The implementation focuses on single secp256k1 signatures, canonical payload parsing, and caller-managed safeguards.
 
 ## When to Use It
 - You receive the nine-field payload returned by `get_signed_attestation`.
@@ -11,7 +11,7 @@ The `contracts/attestation/TrufAttestation.sol` library lets Solidity contracts 
 ```solidity
 import {TrufAttestation} from "@trufnetwork/evm-contracts/contracts/attestation/TrufAttestation.sol";
 ```
-Vendoring instead of installing? Keep the relative path; the library is pure Solidity and requires no deployment.
+Foundry detects `node_modules` automatically, so `forge build` needs no remappings. Vendoring instead of installing? Copy the file and make sure `@openzeppelin/contracts` v5 resolves; the library requires no deployment.
 
 ## Canonical Payload Layout
 Signed payload = `canonical || signature`
@@ -53,7 +53,7 @@ import {
   buildSignedAttestation,
 } from "@trufnetwork/evm-contracts";
 ```
-They mirror the canonical encoder maintained in the TrufNetwork node repo (`github.com/trufnetwork/node`, file `extensions/tn_attestation/canonical.go`) and power the Hardhat tests in `test/attestation/TrufAttestation.test.ts`.
+These helpers are the package's only JavaScript exports. The Chainlink Functions tooling in this repository is not published. They mirror the canonical encoder maintained in the TrufNetwork node repo (`github.com/trufnetwork/node`, file `extensions/tn_attestation/canonical.go`) and power the Hardhat tests in `test/attestation/TrufAttestation.test.ts`.
 
 ## Consumer Best Practices
 - Maintain a governance-controlled validator allowlist and rotate proactively.

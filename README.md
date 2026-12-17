@@ -5,14 +5,18 @@ Solidity helpers and supporting TypeScript utilities for verifying TrufNetwork a
 ## Installation
 
 ```bash
-pnpm add @trufnetwork/evm-contracts
-```
-
-or with npm:
-
-```bash
 npm install @trufnetwork/evm-contracts
 ```
+
+`TrufAttestation.sol` imports OpenZeppelin's `ECDSA`, so `@openzeppelin/contracts` (v5) is a peer dependency. npm 7+ installs it for you. pnpm and Yarn do not put an auto-installed peer where Foundry can find it, so add it yourself:
+
+```bash
+pnpm add @trufnetwork/evm-contracts @openzeppelin/contracts@^5
+# or
+yarn add @trufnetwork/evm-contracts @openzeppelin/contracts@^5
+```
+
+Foundry picks up `node_modules` automatically, so `forge build` works with no remappings or extra flags. Hardhat resolves the imports from `node_modules` as well.
 
 ## Solidity Usage
 
