@@ -124,26 +124,6 @@ jobs:
           set -euo pipefail
           pnpm publish --tag "${{ github.event.inputs.dist_tag }}" --access public --provenance --no-git-checks
 
-      - name: Commit version bump
-        if: ${{ env.ACT != 'true' }}
-        env:
-          VERSION: ${{ steps.version.outputs.version }}
-          BRANCH: ${{ github.ref_name }}
-          GIT_AUTHOR_NAME: github-actions[bot]
-          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
-          GIT_COMMITTER_NAME: github-actions[bot]
-          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
-        shell: bash
-        run: |
-          set -euo pipefail
-          git add package.json pnpm-lock.yaml || true
-          if git diff --cached --quiet; then
-            echo "No version changes to commit"
-          else
-            git commit -m "chore(release): $VERSION [skip ci]"
-            git push origin HEAD:refs/heads/$BRANCH
-          fi
-
       - name: Ensure git tag does not already exist
         if: ${{ env.ACT != 'true' }}
         shell: bash
@@ -161,6 +141,9 @@ jobs:
 
       - name: Create git tag
         if: ${{ env.ACT != 'true' }}
+        env:
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
         shell: bash
         run: |
           set -euo pipefail
